@@ -1,0 +1,14 @@
+# Dev image: run Vite dev server for hot reload (source mounted at runtime)
+FROM node:20-alpine
+
+WORKDIR /app
+
+COPY package.json ./
+RUN npm install
+
+# Copy app so image works without mount; at runtime we override with volume for HMR
+COPY . .
+
+EXPOSE 5173
+
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
